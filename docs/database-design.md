@@ -52,8 +52,49 @@ Relationship:
 
 - [x] Database name and technology selected.
 - [x] PostgreSQL database created and verified.
+- [x] Entity Framework Core configured.
+- [x] Npgsql provider configured.
+- [x] Connection string stored using .NET User Secrets.
+- [x] `UrlShortenerDbContext` implemented.
+- [x] DbContext registered in dependency injection.
+- [x] Database connectivity tested successfully.
 - [ ] Entity classes implemented.
-- [ ] DbContext configured.
 - [ ] Database migrations created and applied.
 
-_Note: The entities and attributes above describe the planned schema. They have not yet been implemented._
+**Current stage:** Database connection setup completed. Entity implementation is the next step.
+
+_Note: The entities and attributes listed above represent the planned database schema. The entity classes and database tables have not yet been implemented._
+
+## 6. Connection String Configuration
+
+The application uses **.NET User Secrets** to store the database connection string during local development.
+
+This approach keeps sensitive credentials outside the project directory and prevents them from being committed to Git.
+
+### Configuration Details
+
+- **Configuration method:** .NET User Secrets
+- **Connection string key:** `ConnectionStrings:DefaultConnection`
+- **Secret storage:** Outside the project repository
+- **Environment:** Development
+
+### Setup Commands
+
+Initialize User Secrets:
+
+```bash
+dotnet user-secrets init
+```
+
+Set the database connection string:
+
+```bash
+dotnet user-secrets set "ConnectionStrings:DefaultConnection" "Host=localhost;Port=5432;Database=UrlShortenerDb;Username=YOUR_USERNAME;Password=YOUR_PASSWORD"
+```
+
+### Implementation Status
+
+- [x] User Secrets initialized.
+- [x] Database connection string added to User Secrets.
+- [x] Application configured to read the connection string.
+- [x] Database connection tested successfully.

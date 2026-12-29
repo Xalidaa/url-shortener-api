@@ -51,12 +51,18 @@ UrlShortener/
 - [x] Configure NuGet dependencies.
 - [x] Verify that the solution builds successfully.
 
-### Phase 2 — Database Integration
+### Phase 2: Database Integration
 
-- [ ] Create the database.
-- [ ] Configure the database connection.
-- [ ] Implement and register DbContext.
-- [ ] Create initial entities and migrations.
+- [x] Create PostgreSQL database.
+- [x] Install and configure Entity Framework Core.
+- [x] Configure PostgreSQL provider (Npgsql).
+- [x] Configure connection string using .NET User Secrets.
+- [x] Create `UrlShortenerDbContext`.
+- [x] Register DbContext in dependency injection.
+- [x] Verify PostgreSQL database connectivity.
+- [ ] Implement database entities.
+- [ ] Configure entity relationships.
+- [ ] Create and apply initial migration.
 
 _Further phases will be documented as development progresses._
 
