@@ -52,16 +52,21 @@ Relationship:
 
 - [x] Database name and technology selected.
 - [x] PostgreSQL database created and verified.
+- [x] Entity classes implemented (`Url`, `UrlClick`).
+- [x] Entity relationships configured using Fluent API.
+- [x] Primary and foreign key constraints configured.
+- [x] Unique index created for `ShortCode`.
+- [x] Index created for `NormalizedUrl`.
 - [x] Entity Framework Core configured.
 - [x] Npgsql provider configured.
 - [x] Connection string stored using .NET User Secrets.
 - [x] `UrlShortenerDbContext` implemented.
 - [x] DbContext registered in dependency injection.
 - [x] Database connectivity tested successfully.
-- [ ] Entity classes implemented.
-- [ ] Database migrations created and applied.
+- [x] Initial migration created and applied.
+- [x] Database tables verified in pgAdmin.
 
-**Current stage:** Database connection setup completed. Entity implementation is the next step.
+**Current stage:** Database integration completed.
 
 _Note: The entities and attributes listed above represent the planned database schema. The entity classes and database tables have not yet been implemented._
 

@@ -60,9 +60,9 @@ UrlShortener/
 - [x] Create `UrlShortenerDbContext`.
 - [x] Register DbContext in dependency injection.
 - [x] Verify PostgreSQL database connectivity.
-- [ ] Implement database entities.
-- [ ] Configure entity relationships.
-- [ ] Create and apply initial migration.
+- [x] Implement database entities.
+- [x] Configure entity relationships.
+- [x] Create and apply initial migration.
 
 _Further phases will be documented as development progresses._
 
