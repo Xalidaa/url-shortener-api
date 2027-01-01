@@ -52,7 +52,8 @@ namespace UrlShortener.Infrastructure.Migrations
                     b.HasIndex("NormalizedUrl");
 
                     b.HasIndex("ShortCode")
-                        .IsUnique();
+                        .IsUnique()
+                        .HasDatabaseName("IX_Urls_ShortCode");
 
                     b.ToTable("Urls");
                 });

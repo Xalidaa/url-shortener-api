@@ -1,4 +1,5 @@
-﻿using UrlShortener.Application.Interfaces;
+﻿using UrlShortener.Application.Exceptions;
+using UrlShortener.Application.Interfaces;
 using UrlShortener.Application.Validators;
 using UrlShortener.Domain.Entities;
 
@@ -31,20 +32,42 @@ namespace UrlShortener.Application.Services
                 return $"{_baseUrl}/{exists.ShortCode}";
             }
 
-            string shortCode = ShortCodeGenerator.GenerateShortCode();
+            const int maxAttempts = 3;
 
-            Url result = new Url
+            for (int attempt=1; attempt <= 3; attempt++)
             {
-                OriginalUrl = originalUrl,
-                NormalizedUrl = normalizedUrl,
-                ShortCode = shortCode,
-                CreatedAt = DateTime.UtcNow,
-                ExpiresAt = DateTime.UtcNow.AddYears(5)
-            };
+                string shortCode = ShortCodeGenerator.GenerateShortCode();
 
-            await _urlRepository.CreateAsync(result);
-            await _urlRepository.SaveChangesAsync();
-            return $"{_baseUrl}/{shortCode}";
+                Url result = new Url
+                {
+                    OriginalUrl = originalUrl,
+                    NormalizedUrl = normalizedUrl,
+                    ShortCode = shortCode,
+                    CreatedAt = DateTime.UtcNow,
+                    ExpiresAt = DateTime.UtcNow.AddYears(5)
+                };
+
+                try
+                {
+                    await _urlRepository.CreateAsync(result);
+                    await _urlRepository.SaveChangesAsync();
+                    return $"{_baseUrl}/{shortCode}";
+                }
+                catch (ShortCodeAlreadyExistsException)
+                {
+                    if (attempt == maxAttempts)
+                    {
+                        throw new InvalidOperationException(
+                            "Unable to generate a unique short code after multiple attempts.");
+                    }
+                }
+
+
+
+            }
+
+            throw new InvalidOperationException("Short URL creation failed.");
+
         }
     }
 }

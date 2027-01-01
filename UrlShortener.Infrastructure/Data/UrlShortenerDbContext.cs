@@ -35,7 +35,8 @@ namespace UrlShortener.Infrastructure.Data
                     .HasMaxLength(6);
 
                 entity.HasIndex(u => u.ShortCode)
-                    .IsUnique();
+                    .IsUnique()
+                    .HasDatabaseName("IX_Urls_ShortCode");
 
                 entity.HasIndex(u => u.NormalizedUrl);
             });
